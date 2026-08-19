@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    background-color: #f0f0f0;
+}
+
+.bus-container {
+    margin-top: 50px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.bus {
+    border: 3px solid #333;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+}
+
+.driver {
+    text-align: center;
+    background-color: #ccc;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 2 kursi kiri, 2 kanan */
+    gap: 10px;
+    justify-items: center;
+}
+
+/* Mengatur jarak antara kursi kiri dan kanan */
+.seats div:nth-child(2n) {
+    margin-right: 15px;
+}
+.seats div:nth-child(4n) {
+    margin-right: 0;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    background-color: #a5d6a7; /* Hijau (tersedia) */
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.seat.selected {
+    background-color: #ff9800; /* Oranye (dipilih) */
+    color: white;
+}
+
+.seat.occupied {
+    background-color: #ef5350; /* Merah (terisi) */
+    cursor: not-allowed;
+}
+
+.info {
+    margin-top: 20px;
+    text-align: center;
+}
+
+    </style>
+</head>
+<body>
+    <div class="bus-container">
+        <h2>Pilih Kursi Anda</h2>
+        
+        <div class="bus">
+            <div class="driver">Sopir</div>
+            <!-- Kursi akan digenerate oleh JS -->
+            <div class="seats" id="seats"></div>
+        </div>
+
+        <div class="info">
+            <p>Kursi Dipilih: <span id="selected-seats">None</span></p>
+            <p>Total: Rp <span id="total-price">0</span></p>
+        </div>
+    </div>
+    <script>
+        const seatsContainer = document.getElementById('seats');
+const selectedSeatsSpan = document.getElementById('selected-seats');
+const totalPriceSpan = document.getElementById('total-price');
+
+const seatPrice = 150000;
+const totalRows = 10;
+const seatLetters = ['A', 'B', 'C', 'D'];
+
+// Generate Kursi
+for (let i = 1; i <= totalRows; i++) {
+    seatLetters.forEach(letter => {
+        const seat = document.createElement('div');
+        seat.classList.add('seat');
+        
+        // Tandai beberapa kursi secara acak terisi (contoh: 3A, 5B)
+        if ((i === 3 && letter === 'A') || (i === 5 && letter === 'B')) {
+            seat.classList.add('occupied');
+        } else {
+            seat.addEventListener('click', () => {
+                seat.classList.toggle('selected');
+                updateSelectedCount();
+            });
+        }
+        
+        seat.innerText = `${i}${letter}`;
+        seatsContainer.appendChild(seat);
+    });
+}
+
+// Update Hitungan Kursi
+function updateSelectedCount() {
+    const selectedSeats = document.querySelectorAll('.seat.selected');
+    const selectedSeatsCount = selectedSeats.length;
+    
+    const seatNumbers = Array.from(selectedSeats).map(seat => seat.innerText);
+    
+    selectedSeatsSpan.innerText = seatNumbers.join(', ');
+    totalPriceSpan.innerText = selectedSeatsCount * seatPrice;
+}
+
+    </script>
+</body>
+</html>

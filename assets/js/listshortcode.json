@@ -1,0 +1,286 @@
+{
+  "code": [
+    {
+      "id": 46,
+      "name": "Simple Bus Reservation",
+      "tech": "PHP, MYSQL",
+      "view": "codes/simpleBusReservation/index.php"    
+    },
+    {
+      "id": 45,
+      "name": "Bus Reservation App",
+      "tech": "PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=i6BeFKKREds"    
+    },
+    {
+      "id": 44,
+      "name": "Warung Apps",
+      "tech": "PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=CAYbF5eQHco"
+    },
+    {
+      "id": 43,
+      "name": "Landing page kedai masdedys",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/kedai-masdedys/"
+    },
+    {
+      "id": 42,
+      "name": "Landing page masdedys opentrip",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/landing-page-masdedys-opentrip/"
+    },
+    {
+      "id": 41,
+      "name": "Desktop based Caesar method message encryption application",
+      "tech": "vb.net, Caesar Cipher",
+      "view": "errorNotFound.html"
+    },
+    {
+      "id": 40,
+      "name": "Parallax scrolling effect",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/parallax-scrolling-effect/"
+    },
+    {
+      "id": 39,
+      "name": "Web based retained sample application",
+      "tech": "CSS, Javascript, PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=_JymzvAwTow"
+    },
+    {
+      "id": 38,
+      "name": "Web based chairman election application",
+      "tech": "CSS, Javascript, PHP, MYSQL",
+      "view": "https://youtu.be/sS1FVPlPUsI?si=t5_2PeSaWLEiYkJW"
+    },
+    {
+      "id": 37,
+      "name": "Android based secure messaging application with Caesar method",
+      "tech": "Android, Java, Caesar Cipher",
+      "view": "https://youtu.be/56umjd3NwNg?si=5r8la2gDsIvwYMY-"
+    },
+    {
+      "id": 36,
+      "name": "Generate Code",
+      "tech": "JavaScript",
+      "view": "codes/generateCode/index.html"
+    },
+    {
+      "id": 35,
+      "name": "Simple Cashier",
+      "tech": "PHP, MySql",
+      "view": "codes/simpleCashier/index.php"
+    },
+    {
+      "id": 34,
+      "name": "Crud PHP",
+      "tech": "PHP, MySql",
+      "view": "codes/crudPHP/index.php"
+    },
+    {
+      "id": 33,
+      "name": "Clock Analog",
+      "tech": "JavaScript",
+      "view": "codes/clockAnalog/index.html"
+    },
+    {
+      "id": 32,
+      "name": "Captcha Generator",
+      "tech": "JavaScript",
+      "view": "codes/captcha/index.html"
+    },
+    {
+      "id": 31,
+      "name": "Muslim Prayer Schedule in Indonesia",
+      "tech": "API Muslim Indonesia",
+      "view": "codes/indonesianMuslimPrayerSchedule/index.html"
+    },
+    {
+      "id": 30,
+      "name": "Weather Map",
+      "tech": "OpenWeatherMap",
+      "view": "codes/weatherMap/index.html"
+    },
+    {
+      "id": 29,
+      "name": "Organization Chart",
+      "tech": "OrgChart",
+      "view": "codes/organizationChartWithOrgChart/index.html"
+    },
+    {
+      "id": 28,
+      "name": "Chart",
+      "tech": "Chart.js",
+      "view": "codes/chartWithChartJS/index.html"
+    },
+    {
+      "id": 27,
+      "name": "Limit Your Words",
+      "tech": "JavaScript",
+      "view": "codes/limitYourWords/index.html"
+    },
+    {
+      "id": 26,
+      "name": "Calculator",
+      "tech": "JavaScript",
+      "view": "codes/calculator/index.html"
+    },
+    {
+      "id": 25,
+      "name": "Limit Your Character",
+      "tech": "JavaScript",
+      "view": "codes/limitYourCharacter/index.html"
+    },
+    {
+      "id": 24,
+      "name": "Details Summary",
+      "tech": "html",
+      "view": "codes/detailAndSummary/index.html"
+    },
+    {
+      "id": 23,
+      "name": "Parallax",
+      "tech": "css",
+      "view": "codes/parallax/index.html"
+    },
+    {
+      "id": 22,
+      "name": "Scroll Effect with GSAP",
+      "tech": "gsap",
+      "view": "codes/scrollEffectWithGSAP/index.html"
+    },
+    {
+      "id": 21,
+      "name": "Input Suggestion Box with Datalist",
+      "tech": "html",
+      "view": "codes/inputSuggestionBoxWithDatalist/index.html"
+    },
+    {
+      "id": 20,
+      "name": "Infinite Autoplay Carousel",
+      "tech": "css",
+      "view": "codes/infiniteAutoplayCarousel/index.html"
+    },
+    {
+      "id": 19,
+      "name": "Can't Right Click",
+      "tech": "html",
+      "view": "codes/cantRightClick/index.html"
+    },
+    {
+      "id": 18,
+      "name": "Signature Pad",
+      "tech": "JavaScript",
+      "view": "codes/signaturePad/index.html"
+    },
+    {
+      "id": 17,
+      "name": "Search your text",
+      "tech": "JavaScript",
+      "view": "codes/searchYourText/index.html"
+    },
+    {
+      "id": 16,
+      "name": "Visible Invisible Password",
+      "tech": "JavaScript",
+      "view": "codes/visibleInvisiblePassword/index.html"
+    },
+    {
+      "id": 15,
+      "name": "Barcode Generator",
+      "tech": "JsBarcode",
+      "view": "codes/barcodeGeneratorJsBarcode/index.html"
+    },
+    {
+      "id": 14,
+      "name": "Capslock Checker",
+      "tech": "JavaScript",
+      "view": "codes/capslockChecker/index.html"
+    },
+    {
+      "id": 13,
+      "name": "Age Calculator",
+      "tech": "JavaScript",
+      "view": "codes/ageCalculator/index.html"
+    },
+    {
+      "id": 12,
+      "name": "Clock Digital",
+      "tech": "JavaScript",
+      "view": "codes/clock/index.html"
+    },
+    {
+      "id": 11,
+      "name": "Input File with Drag and Drop",
+      "tech": "dropify",
+      "view": "codes/inputFileWithDragDropWithDropify/index.html"
+    },
+    {
+      "id": 10,
+      "name": "QRcode Generator",
+      "tech": "bwipjs",
+      "view": "codes/qrcodeGeneratorBwipJS/index.html"
+    },
+    {
+      "id": 9,
+      "name": "Chart",
+      "tech": "Morris.js",
+      "view": "codes/chartWithMorrisJS/index.html"
+    },
+    {
+      "id": 8,
+      "name": "Get data from JSON without database",
+      "tech": "JavaScript",
+      "view": "codes/getDataFromJsonWithoutDatabase/index.html"
+    },
+    {
+      "id": 7,
+      "name": "Loading bar",
+      "tech": "pace.js",
+      "view": "codes/loadingBarPaceJS/index.html"
+    },
+    {
+      "id": 6,
+      "name": "Image sprites",
+      "tech": "css",
+      "view": "codes/imageSprites/index.html"
+    },
+    {
+      "id": 5,
+      "name": "Giving watermark in your article",
+      "tech": "JavaScript",
+      "view": "codes/givingWatermarkInYourArticle/index.html"
+    },
+    {
+      "id": 4,
+      "name": "Copy text with one click",
+      "tech": "clipboard.js",
+      "view": "codes/copyTextWithOneClickClipboardJS/index.html"
+    },
+    {
+      "id": 3,
+      "name": "Delete extension in URL",
+      "tech": "htaccess, PHP",
+      "view": "codes/deleteExtension/index.html"
+    },
+    {
+      "id": 2,
+      "name": "Number to text with PHP",
+      "tech": "PHP",
+      "view": "codes/numberToTextWithPHP/index.php"
+    },
+    {
+      "id": 1,
+      "name": "MD5 Encryption in PHP",
+      "tech": "PHP, MD5",
+      "view": "codes/md5EncryptionInPHP/index.php"
+    },
+    {
+      "id": 0,
+      "name": "Basic Box Model",
+      "tech": "css",
+      "view": "codes/basicBoxModel/index.html"
+    }
+  ]
+}

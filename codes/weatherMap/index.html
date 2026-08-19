@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Map | masdedys.github.io</title>
+    <link rel="shortcut icon" href="../../assets/img/logo.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <style>
+        body{
+            /* background-image: url(../../assets/img/awan.jpg); */
+            background-color: #eaf1f4;
+            /* background-size: cover;
+            background-position: center center; */
+            color: #0c0c0c;
+        }
+        .card{
+            margin-top: 1vh;
+            padding: 3vh; 
+            background: transparent;
+            border: 1px solid #eaf1f4;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow:  23px 23px 45px #8cbcdc,
+             -23px -23px 45px #8cbcdc;
+        }
+        .weather_header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        input{
+            border: none;
+            outline: none;
+            color: #0c0c0c;
+            padding: 0.5rem 2rem;
+            border-radius: 5px;
+            background: transparent;
+            border: 1px solid #8cbcdc;
+            backdrop-filter: blur(8px);
+        }
+        input:hover{
+            border: none;
+            outline: none;
+            color: #0c0c0c;
+            padding: 0.5rem 2rem;
+            border-radius: 5px;
+            background: white;
+            border: 1px solid #8cbcdc;
+        }
+        input::placeholder{
+            color: #0c0c0c;
+        }
+        input:hover::placeholder{
+            color: #0c0c0c;
+        }
+        .weather_search{
+            position: relative;
+        }
+        .weather_search i{
+            position: absolute;
+            left: 10px;
+            top: 15px;
+            font-size: 15px;
+            color: #0c0c0c;
+        }
+        .weather_search i:hover{
+            position: absolute;
+            left: 10px;
+            top: 15px;
+            font-size: 15px;
+            color: #0c0c0c;
+        }
+        .weather_units{
+            font-size: 1.5rem;
+        }
+        .weather_units span:first-child{
+            margin-right: 0.5rem;
+        }
+        .weather_body{
+            text-align: center;
+        }
+        .weather_city{
+            font-size: 1.5rem;
+            color: #0c0c0c;
+        }
+        .weather_datetime{
+            font-size: 16px;
+            color: #2f3640;
+        }
+        .weather_forecast{
+            display: flex;
+            justify-content: center;
+            gap: 0.2rem;
+        }
+        .weather_forecast p{
+            /* background-color: #00a8ff; */
+            color: #0c0c0c;
+            /* margin-top: 0.3rem; */
+            /* padding: 0.2rem 1rem; */
+            /* border: 1px solid #00a8ff; */
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .weather_icon img{
+            width: 80px;
+            margin-top: 10px;
+        }
+        .weather_temperature{
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+        .weather_minmax{
+            display: flex;
+            justify-content: center;
+        }
+        .weather_minmax p{
+            font-size: 14px;
+            /* margin: 0.2rem; */
+        }
+        .weather_info{
+            /* display: grid;
+            grid-template-columns: repeat(2,1fr);*/
+            grid-gap: 1rem; 
+            /* margin-top: 0.5rem; */
+        }
+        .weather_card{
+            /* display: flex; 
+            align-items: center;*/
+            background: transparent;
+            border: 2px solid #8cbcdc;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            padding: 0.2rem;
+            border-radius: 10px;
+            color: #0c0c0c;
+        }
+        .weather_card div{
+            justify-content: center;
+            gap: 0.2rem;
+        }
+        .weather_card i{
+            font-size: 1.5rem;
+            margin-top: 16px;
+            /* margin-right: 1rem;
+            padding-left: 0.5rem; */
+        }
+        .weather_realfeel, 
+        .weather_humidity, 
+        .weather_wind, 
+        .weather_pressure{
+            font-size: 20px;
+            font-weight: 300;
+        }
+        .weather_footer{
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+            color: #0c0c0c;
+        }
+        .weather_footer small a{
+            color: #0c0c0c;
+            text-decoration: none;
+        }
+        .weather_footer small a:hover{
+            color: #8cbcdc;
+        }
+        @media only screen and (max-width: 600px) {
+        .weather_temperature{
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+        }
+    }
+    </style>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body>
+    <div class="container">
+      <div class="row d-flex justify-content-center align-items-center" style="height: 75vh;">
+        <div class="card text-center col-md-6">
+            <div class="card-header">
+                <div class="weather_header">
+                    <form action="" class="weather_search">
+                        <input type="text" name="kota" id="" placeholder="Search for a city..." class="weather_searchform" />
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </form>
+                <div class="weather_units">
+                    <span class="weather_unit_celcius" role="button"></span>
+                    <span class="weather_unit_farenheit" role="button"></span>
+                </div>
+                </div>
+            </div>
+            <div class="card-body weather_body">
+                <h2 class="weather_city"></h2>
+                <div class="weather_datetime"></div>
+                <div class="row">
+                    <div class="col-md">
+                        <div class="weather_icon"></div>
+                        <div class="weather_forecast"></div>
+                    </div>
+                    <div class="col-md">
+                        <p class="weather_temperature"></p>
+                        <div class="weather_minmax">
+                            <p>Min: 12&#176</p>
+                            <p>Max: 16&#176</p>
+                        </div>
+                    </div>
+                </div>
+                
+                    
+                <div class="row weather_info">
+                    <div class="col-md weather_card">
+                        <i class="fa-solid fa-temperature-full"></i>
+                        <div>
+                            <!-- <p><i class="fa-solid fa-temperature-full"></i></p> -->
+                            <p><b>Real Feel</b></p>
+                            <p class="weather_realfeel">18&#176</p>
+                        </div>
+                    </div>
+                    <div class="col-md weather_card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <p><b>Humidity</b></p>
+                            <p class="weather_humidity"></p>
+                        </div>
+                    </div>
+                    <!-- Force next columns to break to new line -->
+                    <div class="w-100 d-none d-md-block"></div>
+                    <div class="col-md weather_card">
+                        <i class="fa-solid fa-wind"></i>
+                        <div>
+                            <p><b>Wind</b></p>
+                            <p class="weather_wind">18&#176</p>
+                        </div>
+                    </div>
+                    <div class="col-md weather_card">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <div>
+                            <p><b>Pressure</b></p>
+                            <p class="weather_pressure">18&#176</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer weather_footer">
+                <small>&copy;2026 <a href="https://masdedys.github.io/">masdedys.github.io</a>, All Rights Reserved</small>
+            </div>
+        </div>
+       </div>
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+    <script>
+        const city=document.querySelector(".weather_city");
+        const datetime=document.querySelector(".weather_datetime");
+        const weather_forecast=document.querySelector(".weather_forecast");
+        const weather_temperature=document.querySelector(".weather_temperature");
+        const weather_icon=document.querySelector(".weather_icon");
+        const weather_minmax=document.querySelector(".weather_minmax");
+        const weather_realfeel=document.querySelector(".weather_realfeel");
+        const weather_humidity=document.querySelector(".weather_humidity");
+        const weather_wind=document.querySelector(".weather_wind");
+        const weather_pressure=document.querySelector(".weather_pressure");
+        const weather_unit_farenheit=document.querySelector(".weather_unit_farenheit");
+
+        
+        // document.querySelector(".weather_unit_celcius").addEventListener('click',()=>{
+        //     if(units !== "metric"){
+        //         units="metric"
+        //         getweather()
+        //     }
+        // })
+        // document.querySelector(".weather_unit_farenheit").addEventListener('click',()=>{
+        //     if(units !== "imperial"){
+        //         units="imperial";
+        //         getweather();
+        //     }
+        // })
+        // function convertTimeStamp(timestamp, timezone){
+        //     const convertTimezone=timezone/3600;
+        //     const date=new Date(timestamp=1000);
+
+        //     const options={
+        //         weekday:"long",
+        //         day:"numeric",
+        //         month:"long",
+        //         year:"numeric",
+        //         hour:"numeric",
+        //         minutes:"numeric",
+        //         timeZone:'Etc/GMTS{convertTimezone >= 0 ? "-" : "+"}${Math.abs(convertTimezone)}',
+        //         hour12:true,
+        //     }
+        //     return date.toLocaleDateString("en-US",options)
+        // }
+
+
+        document.querySelector(".weather_search").addEventListener('submit',e=>{
+            const searchvalue =document.querySelector(".weather_searchform");
+            e.preventDefault();
+            if (!searchvalue.value) return;
+            kota= searchvalue.value;
+            getweather();
+            searchvalue.value=""
+        })
+        
+        function convertCountryCode(country){
+            let regionNames=new Intl.DisplayNames(["en"],{type:"region"});
+            return regionNames.of(country)
+        }
+        function getweatherdefault(){
+            kota = 'Jakarta';
+            getweather();
+        }
+        function getweather(){
+            const units='metric';
+            const apiKey = '6e93b3d15872f914c6929fed9ea71e9a';
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${kota}&appid=${apiKey}&units=${units}`;
+            
+            fetch(url)
+            .then(res=>res.json())
+            .then(data=>{
+                //console.log(data);
+                city.innerHTML = `${data.name}, ${convertCountryCode(data.sys.country)}`;
+                const localDate = new Date((data.dt + data.timezone) * 1000);
+                datetime.innerHTML=localDate.toUTCString();
+                weather_forecast.innerHTML=`<p>${data.weather[0].main}</p>`;
+                weather_temperature.innerHTML=`${data.main.temp.toFixed()}&#176; C`;
+                weather_icon.innerHTML=`<img src="http://openweathermap.org/img/w/${data.weather[0].icon}.png">`;
+                weather_minmax.innerHTML=`<p>Min: ${data.main.temp_min.toFixed()}&#176; C</p><p>&nbsp;Max: ${data.main.temp_max.toFixed()}&#176; C</p>`;   
+                weather_realfeel.innerHTML=`${data.main.feels_like.toFixed()}&#176; C`;
+                weather_humidity.innerHTML=`${data.main.humidity} %`;
+                weather_wind.innerHTML=`${data.wind.speed} ${units==="imperial" ? "mph": "m/s"}`;
+                weather_pressure.innerHTML=`${data.main.pressure} hPa`;
+
+            })
+        }
+        document.body.addEventListener('load',getweatherdefault())
+    </script>
+  </body>
+  <!--end::Body-->
+</html>

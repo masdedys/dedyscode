@@ -1,58 +1,122 @@
 div.fp-watermark {
     display: none;
 }
-/* Navbar */
+h1{
+    font-size: 42px;
+    font-weight: 500;
+}
+h2{
+    font-size: 26px;
+}
+p{
+    font-size: 18px;
+}
+.display-4{
+    font-size: 42px;
+    font-weight: 500;
+}
+.lead{
+    font-size: 26px;
+    font-weight: 300;
+}
+/* navbar start */
 .navbar{
     background: transparent;
     backdrop-filter: blur(8px);
 }
 .navbar .nav-link{
-    color: #4d4d4d;
+    color: white;
     font-weight: 400;
     font-size: 18px;
 }
 .navbar .nav-link:hover{
-    color: #4d4d4d;
-    font-weight: 500;
-    font-size: 18px;
+    color: white;
+    /* font-weight: 500; */
+    background-color: lightslategray;
+    border-radius: 5px;
 }
 .navbar .nav-underline .nav-link.active{
     border-bottom: 2px solid white;
     color: white;
 }
-/* copyright */
-.copyright {
-    background-color: #fff;
-}
-.copyright-item small {
-    display: flex;
-    height: 60px;
-    padding: 0;
-    margin: 0;
-    justify-content: center;
-    align-items: center;
-    color: #000;
-}
-.copyright-item small a {
-    text-decoration: none;
-    color: #000;
-}
-.copyright-item small a:hover {
-    color: #434343;
-}
-.copyright small{
-    font-size: 16px;
-}
+/* navbar end */
 /* Hidding sections under 960px width */
 @media screen and (max-width: 600px) {
-    /* Mengubah warna bingkai (border) tombol */
-            .navbar-toggler {
-                border-color: white !important;
-            }
-            .shortcode h1 {
-                margin-top: 20px;
-            }
-.copyright small{
-    font-size: 14px;
+    h1{
+        font-size: 38px;
+        font-weight: 500;
+        margin: 0 12px 0 12px;
     }
-}       
+    h2{
+        font-size: 22px;
+        margin: 0 12px 0 12px;
+    }
+    p{
+        font-size: 20px;
+        margin: 0 12px 0 12px;
+    }
+    .lead{
+        font-size: 22px;
+        font-weight: 300;
+        margin: 0 12px 0 12px;
+    }
+    .navbar .navbar-toggler-icon{
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .navbar-toggler:not(.collapsed) .navbar-toggler-icon{
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' class='bi bi-x' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
+    }
+    .navbar-toggler:focus {
+        box-shadow: none;
+      }
+    .navbar-toggler {
+        border-color: white !important;
+    }
+    .navbar-collapse{
+        background-color: rgba(0,0,0, 0.8);
+        backdrop-filter: blur(8px);
+        color: white;
+        margin-top: 10px;
+        padding: 10px 0 10px 0;
+        border-radius: 10px;
+    }
+    .navbar .nav-link:hover{
+        padding: 10px;
+    }
+    #search tbody>tr>td{
+        color: white;
+        font-size: 14px;
+      }
+    .hide-on-responsive{
+        display: none;
+    }
+}
+
+#fp-nav ul li a span, 
+.fp-slidesNav ul li a span{
+    background-color: white;
+}
+.actions{
+    position: absolute;
+    z-index: 999;
+    top: 40px;
+    left: 50px;
+}
+.actions li{
+    display: inline-block;
+}
+.actions button {
+    padding: 0.93em 1.87em;
+    background: #35495e;
+    border-radius: 5px;
+    border: 0;
+    color: #fff;
+    margin: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: #fff;
+    color: #35495e;
+}

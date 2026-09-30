@@ -1,0 +1,67 @@
+{
+  "code": [
+    {
+      "id": 8,
+      "name": "Bus Reservation App",
+      "tech": "PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=i6BeFKKREds",
+      "download": "https://github.com/masdedys/busReservation"
+    },
+    {
+      "id": 7,
+      "name": "Warung Apps",
+      "tech": "PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=CAYbF5eQHco",
+      "download": "https://github.com/masdedys/warungapps"
+    },
+    {
+      "id": 6,
+      "name": "Landing page kedai masdedys",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/kedai-masdedys/",
+      "download": "https://github.com/masdedys/kedai-masdedys"
+    },
+    {
+      "id": 5,
+      "name": "Landing page masdedys opentrip",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/landing-page-masdedys-opentrip/",
+      "download": "https://github.com/masdedys/landing-page-masdedys-opentrip"
+    },
+    {
+      "id": 4,
+      "name": "Desktop based Caesar method message encryption application",
+      "tech": "vb.net, Caesar Cipher",
+      "view": "errorNotFound.html",
+      "download": "https://github.com/masdedys/desktop-based-Caesar-method-message-encryption-application"
+    },
+    {
+      "id": 3,
+      "name": "Parallax scrolling effect",
+      "tech": "CSS",
+      "view": "https://masdedys.github.io/parallax-scrolling-effect/",
+      "download": "https://github.com/masdedys/parallax-scrolling-effect"
+    },
+    {
+      "id": 2,
+      "name": "Web based retained sample application",
+      "tech": "CSS, Javascript, PHP, MYSQL",
+      "view": "https://www.youtube.com/watch?v=_JymzvAwTow",
+      "download": "https://github.com/masdedys/web-based-retained-sample-application"
+    },
+    {
+      "id": 1,
+      "name": "Web based chairman election application",
+      "tech": "CSS, Javascript, PHP, MYSQL",
+      "view": "https://youtu.be/sS1FVPlPUsI?si=t5_2PeSaWLEiYkJW",
+      "download": "https://github.com/masdedys/web-based-chairman-election-application"
+    },
+    {
+      "id": 0,
+      "name": "Android based secure messaging application with Caesar method",
+      "tech": "Android, Java, Caesar Cipher",
+      "view": "https://youtu.be/56umjd3NwNg?si=5r8la2gDsIvwYMY-",
+      "download": "https://github.com/masdedys/android-based-secure-messaging-application-with-Caesar-method"
+    }
+  ]
+}

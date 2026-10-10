@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -10,11 +9,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
     <!-- Bootstrap icon -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <!-- <link rel="stylesheet" href="../../assets/css/style.css"> -->
     <style>
-        /* #area-cetak h1, #area-cetak p {
+        #area-cetak h1, #area-cetak p {
             display: none;  
-        } */
+        }
         .product-icons {
             display: flex;
             justify-content: center;
@@ -46,7 +45,10 @@
         .card span {
             font-size: 14px;
         }
-
+        .card-img-top{
+            width: 7rem;
+            height: 7rem;
+        }
         /* CSS Khusus untuk Cetak */
         @media print {
             body * {
@@ -79,57 +81,57 @@
 
 <body>
     <div class="container">
-        <div class="row d-flex justify-content-center align-items-center" style="height: 85vh;"">
-            <div class=" col-md order-first order-md-last">
-            <div id="area-cetak">
+        <div class="row justify-content-center align-content-center py-5">
+            <div class="col-md text-center">
                 <h1>Kedai Mas Dedys</h1>
                 <p>Hangat dicangkir, Hangat dihati.</p>
-                <?php
-                require_once "cart.php";
-                ?>
-                <br>
-                <a href="#"><button onclick="window.print()" class="btn btn-primary no-print"><i class="bi bi-printer"></i> Print</button></a>
-            </div>
-            <div class="my-3">
-                <a href="logout.php"><button class="btn btn-primary no-print"> <i class="bi bi-arrow-clockwise"></i> Refresh Cart</button></a>
             </div>
         </div>
-        <div class="col-md order-last order-md-first">
-            <div class="row justify-content-center">
-                <h1 class="text-center">Kedai mas dedys</h1>
-                <?php
-                include "koneksi.php";
-                $tampil = "select*from tbl_produk order by id_produk";
-                $hasil = mysqli_query($koneksi, $tampil);
-                while ($data = mysqli_fetch_array($hasil)) {
-                    echo "
-                    <div class=\"card col-sm-3 m-1\">
-                        <img src=\"menu/$data[foto]\" width=\"18rem\" class=\"card-img-top mx-auto\" alt=\"\">
-                            <div class=\"card-body\">
-                                <h5 class=\"card-title\">$data[title]</h5>
-                                <span>"; ?><?php echo "Rp " . number_format("$data[harga]", 2, ",", "."); ?> <?php echo "</span><br>
-                                <div class=\"product-icons\">
-                                    <a type=\"button\" data-id=\"$data[id_produk]\" id=\"getDetail\" class=\"btn\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal\" alt=\"Beli\" title=\"Detail\"><i class=\"bi bi-eye\"></i></a>
-                                    <a href=\"index.php?action=add&id=$data[id_produk]\" class=\"btn\" title=\"Masukkan Keranjang\"><i class=\"bi bi-cart4\"></i></a>
+        <div class="row d-flex justify-content-center align-items-center">
+            <div class=" col-md order-first order-md-last">
+                <div id="area-cetak">
+                    <h1>Kedai Mas Dedys</h1>
+                    <p>Hangat dicangkir, Hangat dihati.</p>
+                    <?php
+                    require_once "cart.php";
+                    ?>
+                    <br>
+                    <a href="#"><button onclick="window.print()" class="btn btn-primary no-print"><i class="bi bi-printer"></i> Print</button></a>
+                </div>
+                <div class="my-3">
+                    <a href="logout.php"><button class="btn btn-primary no-print"> <i class="bi bi-arrow-clockwise"></i> Refresh Cart</button></a>
+                </div>
+            </div>
+            <div class="col-md order-last order-md-first">
+                <div class="row justify-content-center">
+                    <?php
+                    include "koneksi.php";
+                    $tampil = "select*from tbl_produk order by id_produk";
+                    $hasil = mysqli_query($koneksi, $tampil);
+                    while ($data = mysqli_fetch_array($hasil)) {
+                        echo "
+                        <div class=\"card col-sm-3 m-1\">
+                            <img src=\"menu/$data[foto]\" class=\"card-img-top mx-auto\" alt=\"\">
+                                <div class=\"card-body\">
+                                    <h5 class=\"card-title\">$data[title]</h5>
+                                    <span>"; ?><?php echo "Rp " . number_format("$data[harga]", 2, ",", "."); ?> <?php echo "</span><br>
+                                    <div class=\"product-icons\">
+                                        <a type=\"button\" data-id=\"$data[id_produk]\" id=\"getDetail\" class=\"btn\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal\" alt=\"Beli\" title=\"Detail\"><i class=\"bi bi-eye\"></i></a>
+                                        <a href=\"index.php?action=add&id=$data[id_produk]\" class=\"btn\" title=\"Masukkan Keranjang\"><i class=\"bi bi-cart4\"></i></a>
+                                    </div>
                                 </div>
-                            </div>
-                    </div>";
-                                                                                                            } ?>
-            </div>
-        </div>
-    </div>
-    </div>
-    <!-- copyright start -->
-    <div class="copyright container-fluid">
-        <div class="copyright-item container">
-            <div class="row">
-                <div class="col-md text-dark">
-                    <small>&copy;2026&nbsp;<a href="https://masdedys.github.io/">masdedys.github.io</a>, All Rights Reserved</small>
+                        </div>";
+                        } ?>
                 </div>
             </div>
         </div>
+        <hr>
+        <div class="row justify-content-center align-content-center py-3">
+          <div class="col-6">
+            <div class="copyright text-dark text-center">&copy;2026&nbsp;<a href="https://masdedys.github.io/" class="text-dark link-info text-decoration-none">masdedys.github.io</a>, All Rights Reserved</div>
+          </div>
+		</div>
     </div>
-    <!-- copyright end -->
 
     <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

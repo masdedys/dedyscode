@@ -91,8 +91,8 @@ if (!empty($_SESSION['basket'])) {
 <?php
     echo 'ada <strong>' . $total . '</strong> barang di keranjang<br/>';
 } else {
-    echo "<div class=\"text-center\">
-            <i class=\"bi bi-cart-dash\"></i><br>
+    echo "<div class=\"text-center p-3\">
+            <i class=\"bi bi-cart-dash fs-1\"></i><br>
             <strong>Keranjang kosong</strong><br/>
     </div>";
 }
